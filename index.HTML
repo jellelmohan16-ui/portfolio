@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jellel — Digital Marketer | Meta Ads & Google Ads Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ DESIGN TOKENS ============ */
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f6f8fb;
+    --ink:#0d1b2a;
+    --body:#51607a;
+    --navy:#12395b;
+    --navy-deep:#0a2540;
+    --accent:#e0a526;
+    --accent-deep:#b9860f;
+    --accent-soft:#fbead0;
+    --line:#e3e8ef;
+    --shadow-sm: 0 8px 24px -12px rgba(13,27,42,0.18);
+    --shadow-lg: 0 30px 70px -25px rgba(13,27,42,0.28);
+    --radius: 16px;
+    --display: 'Space Grotesk', sans-serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-0.02em;}
+  section{padding:120px 8vw;position:relative;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:28px;height:2px;background:var(--accent);display:inline-block;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700;margin-bottom:16px;}
+  .section-head p{font-size:1.05rem;}
+  :focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ============ NAV ============ */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 8vw;
+    transition:all 0.35s ease;
+    background:rgba(255,255,255,0);
+  }
+  header.scrolled{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line);
+    padding:16px 8vw;
+  }
+  .logo{
+    font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--ink);
+    display:flex;align-items:center;gap:2px;
+  }
+  .logo span{color:var(--accent-deep);}
+  nav ul{display:flex;gap:38px;align-items:center;}
+  nav a{
+    font-weight:500;font-size:0.94rem;color:var(--navy);
+    position:relative;padding:4px 0;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:2px;
+    background:var(--accent);transition:width 0.3s ease;
+  }
+  nav a:hover::after, nav a.active::after{width:100%;}
+  nav a.active{color:var(--ink);font-weight:600;}
+  .nav-cta{
+    background:var(--navy);color:#fff !important;padding:10px 22px;border-radius:999px;
+    font-weight:600;transition:all 0.3s ease;
+  }
+  .nav-cta:hover{background:var(--accent-deep);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+  .nav-cta::after{display:none;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:all 0.3s ease;}
+
+  /* ============ HOME / HERO ============ */
+  #home{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:140px;
+    background:
+      radial-gradient(700px 400px at 85% 10%, rgba(224,165,38,0.08), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgba(18,57,91,0.06), transparent 60%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;width:100%;
+  }
+  .hero-copy .eyebrow{margin-bottom:22px;}
+  .hero-copy h1{
+    font-size:clamp(2.4rem,5vw,3.7rem);font-weight:700;line-height:1.08;margin-bottom:24px;
+  }
+  .hero-copy h1 em{
+    font-style:normal;color:var(--accent-deep);
+    background:linear-gradient(180deg,transparent 65%, var(--accent-soft) 65%);
+  }
+  .hero-copy p.lead{font-size:1.12rem;max-width:480px;margin-bottom:36px;}
+  .hero-actions{display:flex;gap:16px;margin-bottom:52px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px;border-radius:999px;font-weight:600;font-size:0.96rem;
+    display:inline-flex;align-items:center;gap:8px;transition:all 0.3s cubic-bezier(.2,.8,.2,1);
+    border:1.5px solid transparent;
+  }
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm);}
+  .btn-primary:hover{background:var(--navy-deep);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff;}
+  .btn-ghost:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:var(--shadow-sm);}
+  .hero-stats{display:flex;gap:44px;}
+  .hero-stats div{border-left:2px solid var(--line);padding-left:16px;}
+  .hero-stats strong{display:block;font-family:var(--display);font-size:1.6rem;color:var(--ink);}
+  .hero-stats span{font-size:0.85rem;color:var(--body);}
+
+  /* --- 3D tilting dashboard cluster (signature element) --- */
+  .hero-visual{
+    position:relative;height:460px;perspective:1400px;
+  }
+  .dash-frame{
+    position:absolute;inset:0;border-radius:24px;
+    background:linear-gradient(160deg,var(--navy) 0%, var(--navy-deep) 100%);
+    box-shadow:var(--shadow-lg);
+    transform-style:preserve-3d;
+    transition:transform 0.15s ease-out;
+  }
+  .dash-frame::before{
+    content:'Live Campaign Overview';
+    position:absolute;top:22px;left:26px;color:rgba(255,255,255,0.55);
+    font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .metric-card{
+    position:absolute;background:#fff;border-radius:14px;padding:18px 20px;
+    box-shadow:0 20px 45px -18px rgba(0,0,0,0.35);
+    width:168px;transform-style:preserve-3d;transition:transform 0.15s ease-out;
+  }
+  .metric-card .label{font-family:var(--mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--body);}
+  .metric-card .value{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--ink);margin:4px 0;}
+  .metric-card .plat{font-size:0.72rem;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-block;}
+  .plat.meta{background:#e7edff;color:#3a55d9;}
+  .plat.google{background:#fde7e0;color:#c8511f;}
+  .mc-1{top:60px;left:36px;}
+  .mc-2{top:190px;right:34px;}
+  .mc-3{bottom:52px;left:70px;}
+
+  /* ============ ABOUT ============ */
+  #about{background:var(--bg-alt);}
+  .about-grid{display:grid;grid-template-columns:0.75fr 1.25fr;gap:70px;align-items:center;}
+  .avatar-wrap{position:relative;width:100%;max-width:320px;}
+  .avatar{
+    width:280px;height:280px;border-radius:28px;
+    background:linear-gradient(150deg,var(--navy),var(--navy-deep));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);color:#fff;font-size:5rem;font-weight:700;
+    box-shadow:var(--shadow-lg);position:relative;z-index:2;
+  }
+  .avatar-ring{
+    position:absolute;top:24px;left:24px;width:280px;height:280px;
+    border:2.5px solid var(--accent);border-radius:28px;z-index:1;
+  }
+  .about-text h3{font-size:1.9rem;margin-bottom:18px;}
+  .about-text p{margin-bottom:18px;font-size:1.02rem;}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:all 0.3s ease;}
+  .fact:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow-sm);}
+  .fact .f-label{font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--body);}
+  .fact .f-value{font-weight:600;color:var(--ink);margin-top:4px;}
+
+  /* ============ SKILLS ============ */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .skill-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;transform-style:preserve-3d;transition:transform 0.15s ease-out, box-shadow 0.3s ease;
+  }
+  .skill-card:hover{box-shadow:var(--shadow-lg);border-color:transparent;}
+  .skill-icon{
+    width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.3rem;
+  }
+  .skill-card h4{font-size:1.02rem;margin-bottom:6px;}
+  .skill-card .skill-desc{font-size:0.86rem;color:var(--body);margin-bottom:16px;min-height:40px;}
+  .bar{height:6px;background:var(--bg-alt);border-radius:999px;overflow:hidden;}
+  .bar-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--navy),var(--accent));
+    transition:width 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+  .bar-pct{font-family:var(--mono);font-size:0.72rem;color:var(--body);margin-top:6px;display:block;text-align:right;}
+
+  /* ============ PROJECTS ============ */
+  #projects{background:var(--bg-alt);}
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .proj-card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    transform-style:preserve-3d;transition:transform 0.15s ease-out, box-shadow 0.3s ease;
+  }
+  .proj-card:hover{box-shadow:var(--shadow-lg);}
+  .proj-thumb{
+    height:150px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-size:0.85rem;color:rgba(255,255,255,0.85);letter-spacing:0.04em;
+  }
+  .thumb-1{background:linear-gradient(135deg,#3a55d9,#12395b);}
+  .thumb-2{background:linear-gradient(135deg,#c8511f,#0a2540);}
+  .thumb-3{background:linear-gradient(135deg,#12395b,#e0a526);}
+  .proj-body{padding:22px 24px;}
+  .proj-tag{
+    font-family:var(--mono);font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;
+    padding:3px 10px;border-radius:999px;display:inline-block;margin-bottom:12px;
+  }
+  .proj-card h4{font-size:1.12rem;margin-bottom:8px;}
+  .proj-card p{font-size:0.9rem;margin-bottom:16px;}
+  .proj-result{
+    display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:14px;
+  }
+  .proj-result strong{font-family:var(--display);color:var(--accent-deep);font-size:1.3rem;}
+  .proj-result span{font-size:0.8rem;color:var(--body);}
+
+  /* ============ CONTACT ============ */
+  .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;}
+  .contact-info h3{font-size:1.6rem;margin-bottom:16px;}
+  .contact-info p{margin-bottom:28px;}
+  .contact-link{
+    display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);
+    transition:all 0.3s ease;
+  }
+  .contact-link:hover{padding-left:8px;color:var(--accent-deep);}
+  .contact-link .ico{
+    width:38px;height:38px;border-radius:10px;background:var(--bg-alt);
+    display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+  }
+  form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow-sm);}
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:0.82rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+  .field input, .field textarea{
+    width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:var(--sans);font-size:0.95rem;color:var(--ink);transition:all 0.25s ease;background:var(--bg-alt);
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--navy);background:#fff;outline:none;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .submit-btn{
+    width:100%;padding:15px;border:none;border-radius:10px;background:var(--navy);color:#fff;
+    font-weight:600;font-size:0.98rem;transition:all 0.3s ease;
+  }
+  .submit-btn:hover{background:var(--accent-deep);}
+  .form-note{font-size:0.8rem;color:var(--body);margin-top:12px;text-align:center;}
+
+  footer{
+    text-align:center;padding:36px 8vw;border-top:1px solid var(--line);
+    font-size:0.85rem;color:var(--body);
+  }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal{opacity:0;transform:translateY(28px);transition:all 0.8s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:repeat(2,1fr);}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-visual{height:360px;margin-top:20px;}
+    nav ul{position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);background:#fff;
+      flex-direction:column;justify-content:center;gap:34px;transform:translateX(100%);
+      transition:transform 0.4s cubic-bezier(.2,.8,.2,1);box-shadow:-10px 0 40px rgba(0,0,0,0.12);}
+    nav ul.open{transform:translateX(0);}
+    .burger{display:flex;}
+  }
+  @media (max-width:640px){
+    section{padding:90px 6vw;}
+    .proj-grid, .skills-grid, .facts{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;row-gap:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="#home" class="logo">jellel<span>.</span></a>
+  <nav>
+    <ul id="navList">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HOME ============ -->
+<section id="home">
+  <div class="hero-grid">
+    <div class="hero-copy reveal in">
+      <div class="eyebrow">Digital Marketer</div>
+      <h1>I turn ad budgets into <em>real conversions.</em></h1>
+      <p class="lead">Hi, I'm Jellel — a digital marketer with 1 year of hands-on experience specializing in Meta Ads and Google Ads. I plan, launch, and optimize paid campaigns that turn clicks into customers.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1+</strong><span>Year of Experience</span></div>
+        <div><strong>2</strong><span>Ad Platforms Mastered</span></div>
+        <div><strong>100%</strong><span>Data-Driven Approach</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="dash-frame" id="dashFrame">
+        <div class="metric-card mc-1" id="mc1">
+          <span class="plat meta">Meta Ads</span>
+          <div class="label">ROAS</div>
+          <div class="value">4.2x</div>
+        </div>
+        <div class="metric-card mc-2" id="mc2">
+          <span class="plat google">Google Ads</span>
+          <div class="label">Avg. CTR</div>
+          <div class="value">3.8%</div>
+        </div>
+        <div class="metric-card mc-3" id="mc3">
+          <span class="plat meta">Meta Ads</span>
+          <div class="label">Cost / Lead</div>
+          <div class="value">−34%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="avatar-wrap reveal">
+      <div class="avatar-ring"></div>
+      <div class="avatar">J</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">About Me</div>
+      <h3>Performance marketing, done with intent.</h3>
+      <p>I'm Jellel, a digital marketer focused on paid social and search advertising. Over the past year I've built a hands-on specialization in <strong>Meta Ads</strong> and <strong>Google Ads</strong> — from audience research and creative testing to bid strategy and conversion tracking.</p>
+      <p>I care about the number behind the click: cost per lead, return on ad spend, and how every rupee of budget moves toward a real business outcome. I'm always testing, measuring, and iterating.</p>
+      <div class="facts">
+        <div class="fact"><div class="f-label">Experience</div><div class="f-value">1 Year</div></div>
+        <div class="fact"><div class="f-label">Specialization</div><div class="f-value">Meta & Google Ads</div></div>
+        <div class="fact"><div class="f-label">Location</div><div class="f-value">Your City, Country</div></div>
+        <div class="fact"><div class="f-label">Availability</div><div class="f-value">Open to Work</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="eyebrow">Skills</div>
+    <h2>Tools I use to drive results</h2>
+    <p>A focused toolkit built around paid acquisition, tracking, and optimization.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">📣</div>
+      <h4>Meta Ads Manager</h4>
+      <div class="skill-desc">Campaign setup, audience targeting, and creative testing on Facebook & Instagram.</div>
+      <div class="bar"><div class="bar-fill" data-pct="90"></div></div>
+      <span class="bar-pct">90%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">🔍</div>
+      <h4>Google Ads</h4>
+      <div class="skill-desc">Search, Display & Performance Max campaigns with keyword and bid optimization.</div>
+      <div class="bar"><div class="bar-fill" data-pct="88"></div></div>
+      <span class="bar-pct">88%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">📊</div>
+      <h4>Google Analytics</h4>
+      <div class="skill-desc">Tracking setup, funnel analysis, and conversion reporting.</div>
+      <div class="bar"><div class="bar-fill" data-pct="78"></div></div>
+      <span class="bar-pct">78%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">🎯</div>
+      <h4>Audience Research</h4>
+      <div class="skill-desc">Building targeting strategies around real customer intent and behavior.</div>
+      <div class="bar"><div class="bar-fill" data-pct="85"></div></div>
+      <span class="bar-pct">85%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">✍️</div>
+      <h4>Ad Copywriting</h4>
+      <div class="skill-desc">Writing scroll-stopping copy that converts across platforms.</div>
+      <div class="bar"><div class="bar-fill" data-pct="82"></div></div>
+      <span class="bar-pct">82%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">🧪</div>
+      <h4>A/B Testing</h4>
+      <div class="skill-desc">Structured creative and landing page experiments to lift conversion rate.</div>
+      <div class="bar"><div class="bar-fill" data-pct="80"></div></div>
+      <span class="bar-pct">80%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">🖼️</div>
+      <h4>Creative Design</h4>
+      <div class="skill-desc">Producing ad creatives and mockups quickly using Canva & design tools.</div>
+      <div class="bar"><div class="bar-fill" data-pct="75"></div></div>
+      <span class="bar-pct">75%</span>
+    </div>
+    <div class="skill-card reveal" data-tilt>
+      <div class="skill-icon">🛬</div>
+      <h4>Landing Page Optimization</h4>
+      <div class="skill-desc">Improving page structure and CTAs to reduce funnel drop-off.</div>
+      <div class="bar"><div class="bar-fill" data-pct="76"></div></div>
+      <span class="bar-pct">76%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="section-head reveal">
+    <div class="eyebrow">Projects</div>
+    <h2>Campaigns & case studies</h2>
+    <p>A sample of the kind of campaigns I plan, launch, and optimize. Replace with your real client work.</p>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal" data-tilt>
+      <div class="proj-thumb thumb-1">E-COMMERCE · META ADS</div>
+      <div class="proj-body">
+        <span class="proj-tag" style="background:#e7edff;color:#3a55d9;">Meta Ads</span>
+        <h4>D2C Fashion Brand Launch</h4>
+        <p>Built and scaled a prospecting-to-retargeting funnel for a new fashion brand's first 90 days.</p>
+        <div class="proj-result"><strong>4.2x</strong><span>Return on ad spend</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-tilt>
+      <div class="proj-thumb thumb-2">LEAD GEN · GOOGLE ADS</div>
+      <div class="proj-body">
+        <span class="proj-tag" style="background:#fde7e0;color:#c8511f;">Google Ads</span>
+        <h4>Local Service Business</h4>
+        <p>Rebuilt Search campaign structure and keyword strategy to cut wasted spend and boost lead quality.</p>
+        <div class="proj-result"><strong>−34%</strong><span>Cost per lead</span></div>
+      </div>
+    </div>
+    <div class="proj-card reveal" data-tilt>
+      <div class="proj-thumb thumb-3">RETARGETING · META ADS</div>
+      <div class="proj-body">
+        <span class="proj-tag" style="background:#e7edff;color:#3a55d9;">Meta Ads</span>
+        <h4>Cart Abandonment Recovery</h4>
+        <p>Designed a retargeting sequence to bring back drop-off shoppers with staged creative offers.</p>
+        <div class="proj-result"><strong>+180%</strong><span>Recovered conversions</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Contact</div>
+      <h3>Let's grow your next campaign.</h3>
+      <p>Open to freelance projects, internships, or full-time roles in performance marketing. Reach out below.</p>
+      <a class="contact-link" href="mailto:your.email@example.com">
+        <span class="ico">✉️</span> your.email@example.com
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">
+        <span class="ico">💼</span> linkedin.com/in/your-profile
+      </a>
+      <a class="contact-link" href="https://wa.me/000000000" target="_blank" rel="noopener">
+        <span class="ico">💬</span> +00 000 000 000 (WhatsApp)
+      </a>
+    </div>
+
+    <form id="contactForm">
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" required placeholder="Jane Doe">
+      </div>
+      <div class="field">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" required placeholder="jane@company.com">
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" required placeholder="Tell me about your project or role..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Message</button>
+      <p class="form-note" id="formNote">This opens your email client — connect a backend later for direct submission.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Jellel. Built with HTML, CSS & JavaScript.
+</footer>
+
+<script>
+  // ===== Header scroll state =====
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ===== Mobile menu =====
+  const burger = document.getElementById('burgerBtn');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+  // ===== Active nav link on scroll =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 120;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ===== Scroll reveal =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ===== Animated skill bars =====
+  const bars = document.querySelectorAll('.bar-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.dataset.pct + '%';
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(bar => barObserver.observe(bar));
+
+  // ===== 3D tilt: hero dashboard + metric cards (parallax) =====
+  const heroVisual = document.querySelector('.hero-visual');
+  const dashFrame = document.getElementById('dashFrame');
+  const metricCards = [document.getElementById('mc1'), document.getElementById('mc2'), document.getElementById('mc3')];
+
+  if (heroVisual) {
+    heroVisual.addEventListener('mousemove', (e) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      dashFrame.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      metricCards.forEach((card, i) => {
+        const depth = (i + 1) * 6;
+        card.style.transform = `translateZ(${20 + i * 10}px) rotateY(${x * depth}deg) rotateX(${-y * depth}deg)`;
+      });
+    });
+    heroVisual.addEventListener('mouseleave', () => {
+      dashFrame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      metricCards.forEach(card => card.style.transform = 'translateZ(0) rotateY(0) rotateX(0)');
+    });
+  }
+
+  // ===== 3D tilt: skill & project cards =====
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(700px) rotateY(0) rotateX(0) translateY(0)';
+    });
+  });
+
+  // ===== Contact form -> mailto handoff =====
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${body}`;
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
